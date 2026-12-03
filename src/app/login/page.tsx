@@ -26,7 +26,7 @@ export default function LoginPage() {
               Try the demo account
             </Button>
           </form>
-          <p className="text-center text-sm text-eggplant-500">No sign-up needed. One click and you’re in.</p>
+          <p className="text-center text-sm text-eggplant-700">No sign-up needed. One click and you’re in.</p>
 
           {(authProviders.github || authProviders.google) && (
             <div className="space-y-3 border-t border-eggplant-100 pt-4">

@@ -4,7 +4,7 @@ type Variant = "primary" | "ghost";
 
 const variants: Record<Variant, string> = {
   primary:
-    "bg-blossom-500 text-white shadow-lg shadow-blossom-500/30 hover:-translate-y-0.5 hover:bg-blossom-600 hover:shadow-xl active:translate-y-0",
+    "bg-blossom-600 text-white shadow-lg shadow-blossom-500/30 hover:-translate-y-0.5 hover:bg-blossom-700 hover:shadow-xl active:translate-y-0",
   ghost: "bg-white/10 text-blossom-50 ring-1 ring-white/30 hover:bg-white/20",
 };
 

@@ -5,8 +5,12 @@ import { usePathname } from "next/navigation";
 
 const links = [
   { href: "/", label: "Home" },
-  { href: "/about", label: "About" },
+  { href: "/browse", label: "Browse" },
+  { href: "/search", label: "Search" },
   { href: "/library", label: "Library" },
+  { href: "/upload", label: "Upload" },
+  { href: "/rooms", label: "Rooms" },
+  { href: "/about", label: "About" },
 ] as const;
 
 export function NavLinks() {
@@ -20,7 +24,7 @@ export function NavLinks() {
             <Link
               href={link.href}
               aria-current={active ? "page" : undefined}
-              className={`hover:text-blossom-300 ${active ? "font-semibold text-blossom-300" : "text-blossom-50"}`}
+              className={`hover:text-blossom-300 ${active ? "font-semibold text-blossom-200" : "text-blossom-50"}`}
             >
               {link.label}
             </Link>

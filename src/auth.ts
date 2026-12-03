@@ -1,4 +1,5 @@
 import NextAuth from "next-auth";
+import { connection } from "next/server";
 import type { Provider } from "next-auth/providers";
 import GitHub from "next-auth/providers/github";
 import Google from "next-auth/providers/google";
@@ -32,7 +33,7 @@ const providers: Provider[] = [
 if (authProviders.github) providers.push(GitHub);
 if (authProviders.google) providers.push(Google);
 
-export const { handlers, auth, signIn, signOut } = NextAuth({
+const nextAuth = NextAuth({
   adapter: PrismaAdapter(db),
   // The demo login uses the Credentials provider, which needs JWT sessions.
   session: { strategy: "jwt" },
@@ -45,3 +46,15 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     },
   },
 });
+
+export const { handlers, signIn, signOut } = nextAuth;
+
+/**
+ * Returns the current session. Waits for the real request first: Auth.js creates a random
+ * CSRF token, and Next.js doesn't allow random values while prerendering.
+ * Call it inside <Suspense> when rendering.
+ */
+export async function auth() {
+  await connection();
+  return nextAuth.auth();
+}

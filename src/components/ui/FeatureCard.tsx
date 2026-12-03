@@ -39,7 +39,7 @@ export function FeatureCard({ title, content, icon = "check" }: FeatureCardProps
         {icons[icon]}
       </div>
       <h3 className="mt-8 font-serif text-2xl font-semibold tracking-wide text-eggplant-950">{title}</h3>
-      <p className="mt-4 max-w-xs leading-relaxed tracking-wide text-eggplant-600">{content}</p>
+      <p className="mt-4 max-w-xs leading-relaxed tracking-wide text-eggplant-700">{content}</p>
     </div>
   );
 }

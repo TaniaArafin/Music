@@ -1,5 +1,4 @@
 // Prisma schema for music.io.
-// Phase 1 holds only the tables Auth.js needs. Music tables are added in later phases.
 
 generator client {
   provider = "prisma-client"
@@ -18,6 +17,11 @@ model User {
   image         String?
   accounts      Account[]
   sessions      Session[]
+  uploads       Track[]       @relation("Uploads")
+  likes         Like[]
+  playlists     Playlist[]
+  history       PlayHistory[]
+  hostedRooms   Room[]
   createdAt     DateTime  @default(now())
   updatedAt     DateTime  @updatedAt
 }
@@ -57,4 +61,101 @@ model VerificationToken {
   expires    DateTime
 
   @@id([identifier, token])
+}
+
+// ---------- Music ----------
+
+enum TrackSource {
+  JAMENDO
+  UPLOAD
+}
+
+// Jamendo tracks and uploads share one table. A Jamendo track is saved here the first
+// time someone likes it, adds it to a playlist, plays it in a room or listens to it.
+model Track {
+  id          String      @id @default(cuid())
+  source      TrackSource
+  externalId  String?
+  title       String
+  artistName  String
+  artistId    String?
+  albumName   String?
+  albumId     String?
+  durationSec Int
+  audioUrl    String
+  coverUrl    String?
+  uploaderId  String?
+  uploader    User?       @relation("Uploads", fields: [uploaderId], references: [id], onDelete: Cascade)
+  createdAt   DateTime    @default(now())
+
+  likes          Like[]
+  playlistTracks PlaylistTrack[]
+  history        PlayHistory[]
+  rooms          Room[]
+
+  @@unique([source, externalId])
+  @@index([uploaderId])
+}
+
+model Like {
+  userId    String
+  trackId   String
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  track     Track    @relation(fields: [trackId], references: [id], onDelete: Cascade)
+
+  @@id([userId, trackId])
+  @@index([userId, createdAt])
+}
+
+model Playlist {
+  id          String          @id @default(cuid())
+  ownerId     String
+  owner       User            @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  name        String
+  description String?
+  isPublic    Boolean         @default(false)
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+  tracks      PlaylistTrack[]
+
+  @@index([ownerId])
+}
+
+model PlaylistTrack {
+  id         String   @id @default(cuid())
+  playlistId String
+  trackId    String
+  position   Int
+  addedAt    DateTime @default(now())
+  playlist   Playlist @relation(fields: [playlistId], references: [id], onDelete: Cascade)
+  track      Track    @relation(fields: [trackId], references: [id], onDelete: Cascade)
+
+  @@unique([playlistId, position])
+}
+
+model PlayHistory {
+  id       String   @id @default(cuid())
+  userId   String
+  trackId  String
+  playedAt DateTime @default(now())
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  track    Track    @relation(fields: [trackId], references: [id], onDelete: Cascade)
+
+  @@index([userId, playedAt])
+}
+
+// ---------- Listen Together ----------
+
+model Room {
+  id             String   @id @default(cuid())
+  code           String   @unique
+  hostId         String
+  host           User     @relation(fields: [hostId], references: [id], onDelete: Cascade)
+  currentTrackId String?
+  currentTrack   Track?   @relation(fields: [currentTrackId], references: [id], onDelete: SetNull)
+  isPlaying      Boolean  @default(false)
+  positionSec    Float    @default(0)
+  stateUpdatedAt DateTime @default(now())
+  createdAt      DateTime @default(now())
 }

@@ -13,6 +13,10 @@ export const envSchema = z.object({
   AUTH_GITHUB_SECRET: optional,
   AUTH_GOOGLE_ID: optional,
   AUTH_GOOGLE_SECRET: optional,
+  // Free accounts. Each feature shows a friendly "not set up" message when its key is missing.
+  JAMENDO_CLIENT_ID: optional,
+  UPLOADTHING_TOKEN: optional,
+  ABLY_API_KEY: optional,
 });
 
 export type Env = z.infer<typeof envSchema>;

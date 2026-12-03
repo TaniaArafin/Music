@@ -19,7 +19,7 @@ export function SearchBar({ defaultValue = "" }: { defaultValue?: string }) {
       />
       <button
         type="submit"
-        className="rounded-full bg-blossom-500 px-8 py-3 font-semibold tracking-wide text-white shadow-md transition hover:bg-blossom-600 md:px-16"
+        className="rounded-full bg-blossom-600 px-8 py-3 font-semibold tracking-wide text-white shadow-md transition hover:bg-blossom-700 md:px-16"
       >
         Search
       </button>
